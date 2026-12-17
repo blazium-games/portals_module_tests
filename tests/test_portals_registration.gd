@@ -41,7 +41,7 @@ func test_all_12_singletons_and_classes_registered() -> void:
 		var singleton := Engine.get_singleton(portal_name)
 		assert_not_null(singleton, "Engine.get_singleton('%s') should not be null" % portal_name)
 		assert_true(ClassDB.class_exists(portal_name), "Missing ClassDB class: %s" % portal_name)
-		assert_eq(ClassDB.get_parent_class(portal_name), "Object", "%s should inherit Object" % portal_name)
+		assert_eq(String(ClassDB.get_parent_class(portal_name)), "Object", "%s should inherit Object" % portal_name)
 
 
 func test_all_12_singletons_report_off_host() -> void:
